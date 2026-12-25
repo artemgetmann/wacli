@@ -17,7 +17,7 @@ Never send without explicit current-chat recipient/payload authority.
 - Start a missing owner when needed: `wacli agent live ensure --json`.
 - `connected` proves a current-run connection; `sendReady` additionally verifies the matched owner's local command server. Safe-send checks readiness before its one dispatch. Neither field proves message freshness.
 - Explicit stale-history recovery: `wacli agent recent-reply --target <target> --refresh --json`. Try an ordinary read first and establish missing/stale content; never add refresh to routine drafts or checks.
-- Download exact audio/media with `wacli --read-only media download --chat <jid> --id <id> --output <private-path> --json`; transcribe using `wacli agent transcribe --file <path> --json`.
+- Download exact audio/media with `wacli --read-only media download --chat <jid> --id <id> --output <private-path> --json`.
 - Send the approved exact text through `wacli agent send-text --to <exact-phone-or-jid> --message-file <path|-> --json`.
 - Send an attachment through `wacli agent send-file --to <exact-phone-or-jid> --file <path> --caption-file <path|-> --json`.
 - Native quoting adds `--reply-to <original-id>` and, where required, `--reply-to-sender <jid>` on either safe-send command. Resolve the original during the final exact-conversation check. A specifically required quote that is unsupported must stop before dispatch; never silently replace it with new wording.
@@ -52,7 +52,7 @@ actually proves. Never resend an accepted/uncertain message to repair parsing,
 local history, a quote, or read state. Reconcile the exact ID; body alone is not
 attachment proof. No manual stop/send/restart loop or direct raw-send fallback.
 
-404/unavailable audio is not a transcript and does not establish its cause.
+A 404 or unavailable recording does not establish the cause.
 Never substitute another recording. Desktop is a scoped fallback candidate;
 opening conversations can change unread state, so do not silently use it for a
 backlog inspection. No automatic inbound handling or autonomous correspondence.

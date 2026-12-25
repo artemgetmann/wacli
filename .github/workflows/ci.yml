@@ -40,8 +40,7 @@ jobs:
           setup-node: "true"
           node-version: "26.12.1"
           setup-pnpm: "true"
-          # Agent audio tests use real codec fixtures; the runner must have
-          # the same documented FFmpeg/ffprobe dependency as the CLI workflow.
+          # The voice-note metadata test skips itself without ffmpeg/ffprobe.
           apt-packages: "build-essential ffmpeg"
 
       - name: pnpm format:check

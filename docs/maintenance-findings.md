@@ -43,7 +43,7 @@ proof of inclusion or equivalence.
 | [Handled boundary #488](https://github.com/openclaw/wacli/pull/488) | Validate readable inbound cutoff before network work; later/same-second arrivals survive completion, echoes and recovery replay. Cover private/default and opt-in receipts, stale-owner rejection, partial failures and incomplete history. |
 | [Expired media #482](https://github.com/openclaw/wacli/pull/482) | Verify cache first; explicitly requested exact recovery preserves deadline, unread state and sync ownership. Preserve the accepted media source. |
 | [Pending marker #4](https://github.com/artemgetmann/wacli/pull/4) | An older private cutoff preserves a newer pending suffix, including count-zero marker-only state; fully handled latest cutoff clears it. Zero receipt dispatch is not device acknowledgement. |
-| [Standalone workflows](agent.md) | Preserve PID-bound owner/IPC readiness, paths with spaces, exact send reconciliation, monitor snapshot/ack crash/concurrency behavior, credential-backed transcription and store/settings compatibility. |
+| [Standalone workflows](agent.md) | Preserve PID-bound owner/IPC readiness, paths with spaces, exact send reconciliation, monitor snapshot/ack crash/concurrency behavior and store/settings compatibility. |
 
 Retire a patch only after applicable isolated equivalence checks and separately
 authorized installed/device acceptance with rollback. Retain the smallest
