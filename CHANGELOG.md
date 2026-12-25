@@ -10,6 +10,8 @@
 
 - Sync: keep valid delivery/read receipts after malformed entries in the same batch, report invalid input separately from storage failures, and keep incomplete syncs from advancing freshness. Thanks @jesusvillota (#537).
 
+- Security: build with Go 1.27.5 to fix GO-2026-7038, GO-2026-7049, GO-2026-7051 and GO-2026-7052, and update x/net to 0.65.0 to clear the two that also cover that module, while retaining the Go 1.27.0 source minimum.
+
 ## 0.25.1 - 2026-10-26
 
 **Highlights:** reliable slow file and voice uploads, plus complete decoding of wrapped history and video notes.
