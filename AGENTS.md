@@ -2,7 +2,7 @@
 
 ## Standalone fork direction
 - Read `VISION.md` and `docs/architecture/overview.md` before changing workflow ownership.
-- `docs/agent.md` owns send/read/quote/credential proof boundaries.
+- `docs/agent.md` owns send/read/quote proof boundaries.
 - Never add framework runtime imports or put private account data in this repository.
 - Retain upstream commands; agent helpers ship with the binary and use its exact version.
 

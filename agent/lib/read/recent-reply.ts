@@ -430,8 +430,8 @@ export async function buildRecentReplyCliResult(args: Args): Promise<{
       ? "new_message"
       : "no_change"
     : undefined;
-  // Check never advances the baseline. Transcription, interpretation and relay
-  // happen in the caller; only its later explicit acknowledgement may persist.
+  // Check never advances the baseline. Interpretation and relay happen
+  // in the caller; only its later explicit acknowledgement may persist.
   const monitorAckToken =
     args.stateFile &&
     bootstrapDecision.action === "process-latest" &&

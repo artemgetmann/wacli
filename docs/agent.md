@@ -1,8 +1,8 @@
 # Standalone agent workflows
 
-The `agent` namespace packages workflow safety with wacli. It needs Node 24+
-and FFmpeg/ffprobe for audio; it does not need the OpenClaw executable, gateway,
-source tree, or configuration. The Go binary embeds its version-matched helpers.
+The `agent` namespace packages workflow safety with wacli. It needs Node 24+; it
+does not need the OpenClaw executable, gateway, source tree, or configuration.
+The Go binary embeds its version-matched helpers.
 
 ## Commands
 
@@ -15,7 +15,6 @@ wacli agent live status --json
 wacli agent live ensure --json
 wacli agent send-text --to 15551234567@s.whatsapp.net --message-file /private/approved.txt --reply-to ORIGINAL_ID --json
 wacli agent send-file --to 15551234567@s.whatsapp.net --file /private/document.pdf --caption-file /private/approved-caption.txt --json
-wacli agent transcribe --file /private/downloaded-audio.oga --json
 ```
 
 Root `--store`/`--account` selects the same store for all helpers. Send, health
@@ -27,7 +26,7 @@ The default monitor state is under the selected wacli store, not a framework.
 it. A new-message result includes an acknowledgement token bound to its exact
 target, message, database, state file and previous baseline. Only after all
 required processing, durable result storage and notification succeed, use
-`monitor-ack` with that snapshot. A transcription failure, blocked item or failed
+`monitor-ack` with that snapshot. A processing failure, blocked item or failed
 notification stays pending. Concurrent stale tokens cannot overwrite a newer
 acknowledgement; newer messages arriving after the check remain for the next
 poll. Acknowledgement changes only the monitor baseline, not WhatsApp read state.
@@ -93,7 +92,7 @@ quote rendering. A timeout after dispatch can still be followed by a send.
 Never resend to repair local persistence, receipt parsing, a quote, or read state.
 Failures with a possibly dispatched message need exact reconciliation first.
 
-## Audio provider
+## Media downloads
 
 Retrieve exact media first with `wacli --read-only media download --chat JID
 --id ID --output PATH --json`. Verified saved copies work while sync owns the
@@ -101,37 +100,6 @@ store. After HTTP 403, 404 or 410, explicitly recover the same message with
 `wacli media download --chat JID --id ID --output PATH --retry-on-phone --json`.
 This delegates to the running owner without stopping sync. Never substitute a
 date-filtered batch retry or another recording; no response is not deletion.
-
-`transcribe` preserves the original, probes the audio stream, normalizes Opus
-and unsupported/extensionless formats to bounded MP3 chunks, and retains MP3/WAV
-fast paths. Provider errors and an empty successful transcript are separate.
-It does not silently switch providers or ask the phone to retry a batch of media.
-
-The first standalone adapter uses OpenAI with the configured model, defaulting
-to `gpt-4o-mini-transcribe`. Supply `OPENAI_API_KEY` in the process environment,
-or provision a credential once using stdin:
-
-```sh
-wacli agent configure-transcription --model gpt-4o-mini-transcribe
-```
-
-The key is read from stdin; never put it in argv or logs. Provisioning creates
-`agent-transcription.json` with mode 0600 and refuses to replace an existing
-profile. On macOS, new provisioning defaults to Keychain: the profile contains
-only provider/model and the Keychain service/account reference. Other platforms
-retain explicit owner-only profile storage. No other project's config is read.
-
-Migrate an existing selected-store plaintext profile on macOS with
-`wacli agent configure-transcription --credential-store keychain --migrate-profile`.
-This reads that profile without stdin, preserves its provider/model, provisions
-without blindly replacing an existing Keychain item, verifies exact readback,
-then atomically replaces the profile with the reference. Errors preserve the
-working profile and never expose native-tool credential output. Test actual
-transcription in the agent's login environment before declaring migration
-complete. Keychain, profiles and all private data stay outside Git.
-
-Provider contract: [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text)
-and [transcription API](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create).
 
 ## Rollout and rollback
 

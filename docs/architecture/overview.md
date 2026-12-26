@@ -12,8 +12,6 @@ results. See [agent contract](../agent.md).
   It does not prove a particular message is fresh or recipient delivery.
 - `agent/lib/read/`: read-only identity/conversation lookup and explicitly scoped
   monitor baselines. Forced refresh is explicit and returns its stage timings.
-- `agent/lib/transcribe.ts`: local-audio inspection, bounded normalization and
-  explicit standalone OpenAI profile. No provider guessing or runtime config import.
 
 No imports or execution of the OpenClaw framework. Its name in the retained
 upstream Go module namespace or legacy lock filenames is not a dependency.
